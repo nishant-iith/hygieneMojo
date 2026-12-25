@@ -13,7 +13,9 @@ final class McpServer {
     private static final Pattern NPM_VERSION = Pattern.compile(".+@\\d+\\.\\d+\\.\\d+.*");
     private static final Pattern PYTHON_VERSION = Pattern.compile(".+(?:==|@)\\d+(?:\\.\\d+)*.*");
     private static final Pattern GIT_COMMIT = Pattern.compile(".*[#@][0-9a-f]{40}");
-    private static final Pattern IMAGE_VERSION = Pattern.compile(".*(?:@sha256:[0-9a-f]{64}|:(?!latest$)[^:/]+)");
+    // a tag such as main, edge, stable or alpine moves on, so a tag counts as a version only when it has a digit
+    private static final Pattern IMAGE_VERSION =
+            Pattern.compile(".*(?:@sha256:[0-9a-f]{64}|:(?!latest$)[^:/]*\\d[^:/]*)");
 
     // https:acme.com and https:/acme.com work in npm and uv as well
     private static final Pattern ADDRESS = Pattern.compile(
