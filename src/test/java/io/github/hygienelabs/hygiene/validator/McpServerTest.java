@@ -37,6 +37,9 @@ class McpServerTest {
             "pipx run acme-mcp, acme-mcp",
             "docker run -i --rm -e TOKEN -v /a:/b ghcr.io/acme/mcp, ghcr.io/acme/mcp",
             "docker run --rm localhost:5000/acme/mcp:latest, localhost:5000/acme/mcp:latest",
+            "docker run -i acme/mcp:main, acme/mcp:main",
+            "docker run --rm acme/mcp:stable, acme/mcp:stable",
+            "podman run acme/mcp:alpine, acme/mcp:alpine",
             "podman run --network=host acme/mcp, acme/mcp"
     })
     void findsWhatIsNotPinned(String line, String expected) {
@@ -54,6 +57,7 @@ class McpServerTest {
             "uvx acme-mcp@1.2",
             "uvx --from git+https://github.com/acme/mcp@0123456789abcdef0123456789abcdef01234567 server",
             "docker run -i acme/mcp:1.4",
+            "docker run -i acme/mcp:v2",
             "docker run -i acme/mcp@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
             "docker compose up",
             "node tools/server.js",
